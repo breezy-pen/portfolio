@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>福山・笠岡・井原の資料作成パートナー | 営業・提案資料の課題を解決</title>
+<meta name="description" content="福山市・笠岡市・井原市を中心に、営業資料や会社紹介スライドの構成・デザインをサポート。単なる資料作成代行ではなく、相手を動かす資料で企業のビジネス課題を解決。オンラインで全国対応。ユイノハ（岡田 明洋）">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --accent: #FE8008;
+  --black: #0d0d0d;
+  --gray-dark: #2a2a2a;
+  --gray-mid: #555555;
+  --gray-light: #888888;
+  --gray-pale: #dddddd;
+  --gray-bg: #f2f2f2;
+  --white: #ffffff;
+  --max-w: 1100px;
+}
+
+html { scroll-behavior: smooth; }
+body { font-family: 'Noto Sans JP', sans-serif; color: var(--black); background: var(--white); line-height: 1.7; font-size: 16px; }
+a { color: inherit; text-decoration: none; }
+
+.container { max-width: var(--max-w); margin: 0 auto; padding: 0 48px; }
+
+/* ========== HEADER ========== */
+.header { position: fixed; top: 0; left: 0; right: 0; z-index: 100; height: 64px; background: var(--accent); display: flex; align-items: center; }
+.header-inner { display: flex; align-items: center; justify-content: space-between; width: 100%; max-width: var(--max-w); margin: 0 auto; padding: 0 48px; }
+.logo { font-size: 17px; font-weight: 900; letter-spacing: 0.08em; color: var(--white); }
+.nav { display: flex; gap: 28px; align-items: center; }
+.nav a { font-size: 13px; font-weight: 500; color: var(--white); letter-spacing: 0.04em; transition: color 0.2s; }
+.nav a:hover { color: var(--white); }
+.nav .btn-contact { background: var(--black); color: var(--white); padding: 9px 22px; font-size: 13px; font-weight: 700; border-radius: 9999px; transition: opacity 0.2s; }
+.nav .btn-contact:hover { opacity: 0.85; }
+.hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+.hamburger span { display: block; width: 24px; height: 2px; background: var(--white); }
+.mobile-nav { display: none; position: fixed; top: 64px; left: 0; right: 0; background: var(--accent); padding: 28px 24px; flex-direction: column; gap: 20px; z-index: 99; }
+.mobile-nav a { font-size: 16px; font-weight: 500; color: rgba(255,255,255,0.85); }
+.mobile-nav.open { display: flex; }
+
+/* ========== HERO ========== */
+.hero { margin-top: 64px; background: var(--accent); color: var(--white); padding: 80px 0 72px; }
+.hero-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; max-width: var(--max-w); margin: 0 auto; padding: 0 48px; }
+.hero-eyebrow { display: flex; align-items: center; gap: 12px; margin-bottom: 24px; }
+.hero-eyebrow::before { content: ''; display: block; width: 32px; height: 2px; background: var(--white); }
+.hero-eyebrow span { font-size: 12px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: var(--white); }
+.hero h1 { font-size: clamp(34px, 4.5vw, 58px); font-weight: 900; line-height: 1.2; letter-spacing: -0.03em; margin-bottom: 24px; }
+.hero h1 span { display: block; color: var(--white); font-size: 0.55em; font-weight: 500; letter-spacing: 0; margin-bottom: 8px; }
+.hero-desc { font-size: 15px; color: var(--white); line-height: 1.8; margin-bottom: 40px; max-width: 480px; }
+.hero-cta { display: flex; gap: 14px; align-items: center; }
+.btn-primary { display: inline-block; background: var(--black); color: var(--white); padding: 15px 36px; font-size: 14px; font-weight: 700; border-radius: 9999px; transition: opacity 0.2s; }
+.btn-primary:hover { opacity: 0.88; }
+.btn-ghost { color: rgba(255,255,255,0.8); font-size: 14px; font-weight: 500; border-bottom: 1px solid rgba(255,255,255,0.4); padding-bottom: 2px; transition: color 0.2s; }
+.btn-ghost:hover { color: var(--white); }
+.hero-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; }
+.stat-box { background: rgba(0,0,0,0.12); padding: 32px 28px; border: 1px solid rgba(255,255,255,0.2); }
+.stat-box:first-child { border-radius: 8px 0 0 0; }
+.stat-box:nth-child(2) { border-radius: 0 8px 0 0; }
+.stat-box:nth-child(3) { border-radius: 0 0 0 8px; }
+.stat-box:last-child { border-radius: 0 0 8px 0; }
+.stat-number { font-size: 44px; font-weight: 900; letter-spacing: -0.03em; line-height: 1; margin-bottom: 8px; }
+.stat-label { font-size: 13px; color: rgba(255,255,255,0.65); line-height: 1.4; }
+
+/* ========== セクション共通 ========== */
+.c-section { padding: 88px 0; }
+.c-section + .c-section { border-top: 1px solid var(--gray-pale); }
+.c-section.bg-gray { background: var(--gray-bg); }
+
+.section-eyebrow { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
+.section-eyebrow::before { content: ''; display: block; width: 24px; height: 2px; background: var(--accent); }
+.section-eyebrow span { font-size: 11px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gray-light); }
+.section-title { font-size: clamp(28px, 3.5vw, 42px); font-weight: 900; letter-spacing: -0.03em; line-height: 1.2; margin-bottom: 16px; }
+.section-sub { font-size: 15px; color: var(--gray-mid); margin-bottom: 52px; max-width: 560px; }
+
+/* ========== SERVICES ========== */
+#services { background: var(--gray-bg); padding: 88px 0; }
+.services-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+.service-card { background: var(--white); border: 1.5px solid var(--gray-pale); border-radius: 8px; padding: 32px 32px 28px; display: flex; flex-direction: column; transition: border-color 0.2s, box-shadow 0.2s; }
+.service-card:hover { border-color: var(--accent); box-shadow: 0 4px 24px rgba(0,0,0,0.08); }
+.service-cat { display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: 0.1em; color: var(--gray-mid); border: 1px solid var(--gray-pale); padding: 4px 12px; border-radius: 3px; margin-bottom: 20px; width: fit-content; }
+.service-problem { font-size: clamp(20px, 2.2vw, 26px); font-weight: 900; line-height: 1.3; letter-spacing: -0.02em; margin-bottom: 20px; }
+.service-divider { height: 1px; background: var(--gray-pale); margin-bottom: 16px; }
+.service-desc { font-size: 13px; color: var(--gray-mid); line-height: 1.8; margin-bottom: 24px; flex-grow: 1; }
+.service-result { display: inline-flex; align-items: center; gap: 8px; background: var(--accent); color: var(--white); font-size: 13px; font-weight: 700; padding: 9px 16px; border-radius: 4px; width: fit-content; letter-spacing: 0.03em; }
+.service-result::before { content: '→'; }
+
+/* ========== WORKS ========== */
+.works-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+.work-card { display: block; background: var(--white); border: 1.5px solid var(--gray-pale); border-radius: 8px; overflow: hidden; transition: box-shadow 0.2s, border-color 0.2s; cursor: pointer; }
+.work-card:hover { box-shadow: 0 8px 32px rgba(0,0,0,0.12); border-color: var(--accent); }
+.work-thumb { aspect-ratio: 4/3; background: var(--gray-bg); position: relative; display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-end; padding: 14px; gap: 5px; overflow: hidden; }
+.work-thumb-lines { position: absolute; inset: 14px; display: flex; flex-direction: column; gap: 6px; z-index: 0; }
+.line-h { height: 8px; background: var(--gray-pale); border-radius: 2px; }
+.line-h.title { height: 13px; width: 65%; background: #c6c6c6; }
+.line-h.short { width: 42%; }
+.line-h.mid { width: 58%; }
+.chart-area { margin-top: 2px; flex: 1; background: var(--gray-pale); border-radius: 4px; display: flex; align-items: flex-end; padding: 6px; gap: 4px; }
+.bar { flex: 1; background: #bebebe; border-radius: 2px 2px 0 0; }
+.work-type-tag { position: relative; z-index: 1; background: var(--accent); color: var(--white); font-size: 11px; font-weight: 700; letter-spacing: 0.06em; padding: 4px 10px; border-radius: 3px; white-space: nowrap; }
+.work-industry { position: relative; z-index: 1; font-size: 11px; font-weight: 500; color: var(--gray-mid); background: rgba(255,255,255,0.88); padding: 3px 8px; border-radius: 3px; }
+.work-body { padding: 18px 20px 22px; }
+.work-body h3 { font-size: 14px; font-weight: 700; margin-bottom: 6px; line-height: 1.4; }
+.work-body p { font-size: 13px; color: var(--gray-mid); line-height: 1.6; margin-bottom: 10px; }
+.work-meta { display: flex; gap: 14px; font-size: 12px; color: var(--gray-light); }
+.work-link-hint { display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700; color: var(--black); margin-top: 10px; }
+.work-link-hint::after { content: '→'; }
+
+/* ========== VOICE ========== */
+.voice-grid { display: flex; flex-direction: column; gap: 24px; max-width: 1040px; }
+.voice-card { border: 1.5px solid var(--gray-pale); border-radius: 8px; padding: 32px 36px 26px; position: relative; display: flex; flex-direction: column; }
+.voice-card::before { content: '\201C'; position: absolute; top: 22px; left: 26px; font-size: 64px; line-height: 1; color: var(--gray-pale); font-family: Georgia, serif; }
+.voice-headline { margin-top: 52px; font-size: 16px; font-weight: 700; color: var(--accent); line-height: 1.4; margin-bottom: 16px; }
+.voice-text { font-size: 14px; line-height: 1.85; color: var(--gray-dark); margin-bottom: 24px; flex-grow: 1; }
+.voice-text strong { color: var(--black); font-weight: 700; }
+.voice-footer { display: flex; align-items: center; gap: 14px; padding-top: 18px; border-top: 1px solid var(--gray-pale); }
+.voice-avatar { width: 42px; height: 42px; border-radius: 50%; background: var(--gray-pale); flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-size: 18px; }
+.voice-name { font-size: 14px; font-weight: 700; margin-bottom: 2px; }
+.voice-role { font-size: 12px; color: var(--gray-light); }
+.voice-tag { margin-left: auto; background: var(--gray-bg); border: 1px solid var(--gray-pale); font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 3px; color: var(--gray-mid); white-space: nowrap; }
+
+/* ========== FLOW ========== */
+.flow-steps { display: grid; grid-template-columns: repeat(4, 1fr); position: relative; }
+.flow-steps::before { content: ''; position: absolute; top: 7px; left: 0; right: 0; height: 2px; background: var(--accent); }
+.flow-step { position: relative; padding-right: 24px; }
+.flow-step:last-child { padding-right: 0; }
+.step-dot { width: 16px; height: 16px; border-radius: 50%; background: var(--accent); border: 3px solid var(--gray-bg); outline: 2px solid var(--accent); margin-bottom: 22px; position: relative; z-index: 1; }
+.c-section.bg-gray .step-dot { border-color: var(--gray-bg); }
+.step-num { font-size: 11px; font-weight: 700; letter-spacing: 0.15em; color: var(--gray-light); margin-bottom: 6px; text-transform: uppercase; }
+.step-title { font-size: 18px; font-weight: 700; margin-bottom: 8px; }
+.step-desc { font-size: 13px; color: var(--gray-mid); line-height: 1.7; }
+.flow-note { margin-top: 44px; padding: 16px 22px; background: var(--white); border: 1px solid var(--gray-pale); border-left: 4px solid var(--accent); border-radius: 0 4px 4px 0; font-size: 14px; color: var(--gray-dark); }
+
+/* ========== PRICING ========== */
+.pricing-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; border: 1px solid var(--gray-pale); border-radius: 8px; overflow: hidden; }
+.price-card { padding: 32px 36px; background: var(--white); border-right: 1px solid var(--gray-pale); position: relative; display: flex; flex-direction: column; }
+.price-card:last-child { border-right: none; }
+.price-card.featured { background: var(--accent); color: var(--white); }
+
+.price-badge-area { height: 32px; display: flex; align-items: center; margin-bottom: 16px; }
+.price-badge { display: inline-block; font-size: 10px; font-weight: 700; letter-spacing: 0.15em; background: var(--white); color: var(--accent); padding: 4px 10px; border-radius: 3px; }
+
+.price-name { font-size: 12px; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; color: var(--black); margin-bottom: 8px; }
+.price-card.featured .price-name { color: var(--white); }
+.price-amount { font-size: 48px; font-weight: 900; letter-spacing: -0.04em; line-height: 1; margin-bottom: 4px; }
+.p-divider { height: 1px; background: var(--gray-pale); margin-bottom: 24px; }
+.price-card.featured .p-divider { background: rgba(255,255,255,0.25); }
+.price-list { list-style: none; display: flex; flex-direction: column; gap: 10px; margin-bottom: 0; }
+.price-list li { font-size: 14px; display: flex; align-items: flex-start; gap: 10px; color: var(--black); }
+.price-list li::before { content: '—'; font-weight: 700; flex-shrink: 0; color: var(--black); }
+.price-card.featured .price-list li { color: var(--white); }
+.price-card.featured .price-list li::before { color: var(--white); }
+
+/* ========== PROFILE ========== */
+.profile-inner { display: grid; grid-template-columns: 220px 1fr; gap: 64px; align-items: start; }
+.profile-photo { width: 200px; aspect-ratio: 1/1; border-radius: 8px; overflow: hidden; background: var(--gray-pale); }
+.profile-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.profile-name-en { font-size: 13px; font-weight: 300; letter-spacing: 0.12em; color: var(--gray-light); margin-bottom: 4px; }
+.profile-name { font-size: 28px; font-weight: 900; letter-spacing: -0.02em; margin-bottom: 20px; }
+.profile-content p { font-size: 15px; line-height: 1.9; color: var(--gray-dark); margin-bottom: 20px; }
+.profile-strength { padding: 16px 20px; background: var(--gray-bg); border-left: 3px solid var(--accent); font-size: 14px; color: var(--gray-dark); line-height: 1.7; border-radius: 0 4px 4px 0; margin-bottom: 28px; }
+.profile-block-label { font-size: 11px; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; color: var(--gray-light); margin-bottom: 10px; }
+.profile-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
+.ptag { background: var(--gray-bg); border: 1px solid var(--gray-pale); font-size: 12px; padding: 6px 14px; border-radius: 3px; }
+
+/* ========== CONTACT ========== */
+.contact-inner { display: grid; grid-template-columns: 1fr 360px; gap: 64px; align-items: start; }
+.contact-faq { display: flex; flex-direction: column; }
+.faq-item { padding: 22px 0; border-bottom: 1px solid var(--gray-pale); }
+.faq-item:first-child { border-top: 1px solid var(--gray-pale); }
+.faq-q { font-size: 15px; font-weight: 700; margin-bottom: 10px; display: flex; align-items: flex-start; gap: 12px; }
+.faq-q::before { content: 'Q'; font-size: 11px; font-weight: 900; background: var(--accent); color: var(--white); width: 22px; height: 22px; border-radius: 3px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 2px; }
+.faq-a { font-size: 14px; color: var(--gray-dark); line-height: 1.8; padding-left: 34px; }
+.contact-cta-box { background: var(--accent); color: var(--white); padding: 44px 36px; border-radius: 8px; position: sticky; top: 80px; }
+.contact-cta-box h3 { font-size: 22px; font-weight: 900; line-height: 1.4; margin-bottom: 12px; color: var(--white); }
+.contact-cta-box p { font-size: 14px; color: var(--white); line-height: 1.7; margin-bottom: 28px; }
+.btn-white { display: block; text-align: center; background: var(--white); color: var(--accent); padding: 15px; border-radius: 4px; font-size: 14px; font-weight: 700; margin-bottom: 10px; transition: opacity 0.2s; }
+.btn-white:hover { opacity: 0.88; }
+.btn-outline-white { display: block; text-align: center; background: transparent; color: var(--white); padding: 13px; border-radius: 4px; font-size: 14px; font-weight: 500; border: 1px solid rgba(255,255,255,0.4); transition: border-color 0.2s; }
+.btn-outline-white:hover { border-color: var(--white); }
+
+/* ========== FOOTER ========== */
+.footer { background: var(--accent); color: var(--white); padding: 32px 0; }
+.footer-inner { display: flex; justify-content: space-between; align-items: center; }
+.footer-logo { font-size: 15px; font-weight: 700; }
+.footer-copy { font-size: 12px; color: rgba(255,255,255,0.55); }
+
+/* ========== RESPONSIVE ========== */
+@media (max-width: 1024px) {
+  .works-grid { grid-template-columns: repeat(2, 1fr); }
+  .flow-steps { grid-template-columns: repeat(2, 1fr); gap: 40px; }
+  .flow-steps::before { display: none; }
+  .pricing-grid { grid-template-columns: 1fr; }
+  .price-card { border-right: none; border-bottom: 1px solid var(--gray-pale); }
+  .price-card:last-child { border-bottom: none; }
+  .price-card.featured { border-bottom: 1px solid rgba(255,255,255,0.2); }
+}
+@media (max-width: 768px) {
+  .container { padding: 0 20px; }
+  .header-inner { padding: 0 20px; }
+  .nav { display: none; }
+  .hamburger { display: flex; }
+  .hero { padding: 52px 0 60px; }
+  .hero-inner { grid-template-columns: 1fr; padding: 0 20px; gap: 40px; }
+  .hero-stats { gap: 1px; }
+  .stat-box { padding: 24px 20px; }
+  .stat-number { font-size: 32px; }
+  #services { padding: 60px 0; }
+  .services-grid { grid-template-columns: 1fr; }
+  .c-section { padding: 60px 0; }
+  .works-grid { grid-template-columns: 1fr; }
+  .voice-grid { grid-template-columns: 1fr; }
+
+  .flow-steps { grid-template-columns: 1fr; gap: 32px; }
+  .profile-inner { grid-template-columns: 1fr; gap: 32px; }
+  .profile-photo { width: 100%; height: 200px; aspect-ratio: unset; }
+  .contact-inner { grid-template-columns: 1fr; gap: 48px; }
+  .contact-cta-box { position: static; }
+  .footer-inner { flex-direction: column; gap: 10px; text-align: center; }
+  .mobile-nav { padding: 24px 20px; }
+}
+@media (max-width: 480px) {
+  .hero-cta { flex-direction: column; align-items: flex-start; }
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="header">
+  <div class="header-inner">
+    <div class="logo">ユイノハ</div>
+    <nav class="nav">
+      <a href="#services">サービス</a>
+      <a href="#works">制作事例</a>
+      <a href="#flow">制作の流れ</a>
+      <a href="#pricing">料金</a>
+      <a href="#profile">プロフィール</a>
+      <a href="#contact" class="btn-contact">相談する</a>
+    </nav>
+    <div class="hamburger" onclick="toggleMenu()">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</header>
+<nav class="mobile-nav" id="mobileNav">
+  <a href="#services" onclick="toggleMenu()">サービス</a>
+  <a href="#works" onclick="toggleMenu()">制作事例</a>
+  <a href="#flow" onclick="toggleMenu()">制作の流れ</a>
+  <a href="#pricing" onclick="toggleMenu()">料金</a>
+  <a href="#profile" onclick="toggleMenu()">プロフィール</a>
+  <a href="#contact" onclick="toggleMenu()">相談する</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <div>
+      <div class="hero-eyebrow"><span>福山・笠岡・井原エリア ／ 営業資料・採用資料・会社紹介の情報設計</span></div>
+      <h1>
+        <span>資料が変われば、</span>
+        結果が変わる。
+      </h1>
+      <p class="hero-desc">
+        提案書・会社紹介・採用資料——<br>
+        BtoB企業から個人事業主まで、戦略的な構成と洗練されたビジュアルで、<br>
+        あなたのビジネス課題を解決します。<br>
+        福山・笠岡・井原エリアを中心に、オンラインで全国対応。
+      </p>
+      <div class="hero-cta">
+        <a href="#contact" class="btn-primary">無料で相談する</a>
+        <a href="#works" class="btn-ghost">実績を見る →</a>
+      </div>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-box">
+        <div class="stat-number">50<span style="font-size:28px">+</span></div>
+        <div class="stat-label">納品実績</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-number">80<span style="font-size:28px">%</span></div>
+        <div class="stat-label">リピート率</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-number">3<span style="font-size:22px">日〜</span></div>
+        <div class="stat-label">最短納品</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-number">4.8</div>
+        <div class="stat-label">平均評価（5点満点）</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="container">
+    <div class="section-eyebrow"><span>Services</span></div>
+    <h2 class="section-title">解決できる課題</h2>
+    <p class="section-sub" style="color: var(--black); white-space: nowrap; max-width: none;">「営業資料で成約率を上げたい」「会社の魅力を伝えたい」「社内で稟議を通したい」——その悩みの解決を資料でお手伝いします</p>
+    <div class="services-grid">
+      <div class="service-card">
+        <span class="service-cat">提案書・営業資料</span>
+        <div class="service-problem">商談で相手を動かせない</div>
+        <div class="service-divider"></div>
+        <p class="service-desc">相手の課題から逆算した構成設計。ストーリー構築から伴走し、読んだ人が次のアクションを取りたくなる提案書を制作します。</p>
+        <span class="service-result">成約率の改善</span>
+      </div>
+      <div class="service-card">
+        <span class="service-cat">会社紹介・採用資料</span>
+        <div class="service-problem">会社の魅力が伝わらない</div>
+        <div class="service-divider"></div>
+        <p class="service-desc">強みとカルチャーを一枚ずつ丁寧に言語化。採用・取引先・投資家など、読み手に合わせた情報設計で信頼を構築します。</p>
+        <span class="service-result">信頼感の向上</span>
+      </div>
+      <div class="service-card">
+        <span class="service-cat">経営計画・事業資料</span>
+        <div class="service-problem">社内の承認が得られない</div>
+        <div class="service-divider"></div>
+        <p class="service-desc">管理会計の視点を活かし、数字やデータを根拠にした説得力のある構成へ。経営者・金融機関・社内決裁者を動かす資料設計。</p>
+        <span class="service-result">意思決定の加速</span>
+      </div>
+      <div class="service-card">
+        <span class="service-cat">その他・ご相談</span>
+        <div class="service-problem">何を頼めばいいかわからない</div>
+        <div class="service-divider"></div>
+        <p class="service-desc">「どんな資料が必要か整理できていない」状態でも大丈夫。個人事業主の方からスタートアップまで、ヒアリングから一緒に考えます。</p>
+        <span class="service-result">まずはお話を</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WORKS -->
+<section id="works" class="c-section">
+  <div class="container">
+    <div class="section-eyebrow"><span>Works</span></div>
+    <h2 class="section-title">制作事例</h2>
+    <p class="section-sub">業種・規模を問わず対応。実際にどんな課題を解決してきたか、ご覧ください。</p>
+    <div class="works-grid">
+
+      <a href="works/pitch-deck.html" class="work-card">
+        <div class="work-thumb">
+          <div class="work-thumb-lines">
+            <div class="line-h title"></div><div class="line-h short"></div><div class="line-h mid"></div>
+            <div class="chart-area">
+              <div class="bar" style="height:38%"></div><div class="bar" style="height:62%"></div>
+              <div class="bar" style="height:50%"></div><div class="bar" style="height:80%"></div><div class="bar" style="height:58%"></div>
+            </div>
+          </div>
+          <span class="work-type-tag">営業資料｜成約率改善</span>
+          <span class="work-industry">ITスタートアップ</span>
+        </div>
+        <div class="work-body">
+          <h3>投資家向けピッチデック（10枚）</h3>
+          <p>事業モデル・市場規模・チームを整理。グラフ・図解中心で投資判断を後押しする構成。</p>
+          <div class="work-meta"><span>10枚</span><span>納期5日</span></div>
+          <div class="work-link-hint">詳細を見る</div>
+        </div>
+      </a>
+
+      <a href="works/company-profile.html" class="work-card">
+        <div class="work-thumb">
+          <div class="work-thumb-lines">
+            <div class="line-h title"></div><div class="line-h mid"></div>
+            <div style="margin-top:6px;flex:1;display:grid;grid-template-columns:1fr 1fr;gap:6px;">
+              <div style="background:var(--gray-pale);border-radius:3px;"></div>
+              <div style="background:#c6c6c6;border-radius:3px;display:flex;flex-direction:column;gap:5px;padding:8px;">
+                <div style="height:6px;background:var(--gray-light);border-radius:2px;width:80%"></div>
+                <div style="height:6px;background:var(--gray-pale);border-radius:2px;width:60%"></div>
+              </div>
+            </div>
+          </div>
+          <span class="work-type-tag">採用資料｜応募率向上</span>
+          <span class="work-industry">製造業</span>
+        </div>
+        <div class="work-body">
+          <h3>採用向け会社案内（18枚）</h3>
+          <p>現場の魅力を写真・図解で表現。社員インタビューを活かした構成で採用応募数が向上。</p>
+          <div class="work-meta"><span>18枚</span><span>納期7日</span></div>
+          <div class="work-link-hint">詳細を見る</div>
+        </div>
+      </a>
+
+      <a href="works/manual.html" class="work-card">
+        <div class="work-thumb">
+          <div class="work-thumb-lines">
+            <div class="line-h title"></div>
+            <div style="margin-top:4px;display:flex;flex-direction:column;gap:5px;">
+              <div style="display:flex;align-items:center;gap:6px;"><div style="width:13px;height:13px;background:#c6c6c6;border-radius:2px;flex-shrink:0;"></div><div style="flex:1;height:7px;background:var(--gray-pale);border-radius:2px;"></div></div>
+              <div style="display:flex;align-items:center;gap:6px;"><div style="width:13px;height:13px;background:var(--gray-pale);border-radius:2px;flex-shrink:0;"></div><div style="flex:1;height:7px;background:var(--gray-pale);border-radius:2px;width:75%"></div></div>
+              <div style="display:flex;align-items:center;gap:6px;"><div style="width:13px;height:13px;background:var(--gray-pale);border-radius:2px;flex-shrink:0;"></div><div style="flex:1;height:7px;background:var(--gray-pale);border-radius:2px;width:55%"></div></div>
+            </div>
+          </div>
+          <span class="work-type-tag">研修資料｜定着率向上</span>
+          <span class="work-industry">小売業</span>
+        </div>
+        <div class="work-body">
+          <h3>新入社員向け業務マニュアル（40枚）</h3>
+          <p>テキスト中心の旧資料を図解・フローチャート中心に刷新。研修時間の短縮に貢献。</p>
+          <div class="work-meta"><span>40枚</span><span>納期10日</span></div>
+          <div class="work-link-hint">詳細を見る</div>
+        </div>
+      </a>
+
+      <a href="works/sales-deck.html" class="work-card">
+        <div class="work-thumb">
+          <div class="work-thumb-lines">
+            <div class="line-h title"></div><div class="line-h short"></div>
+            <div style="margin-top:8px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:5px;flex:1;">
+              <div style="background:#c6c6c6;border-radius:3px;padding:6px;"><div style="height:5px;background:rgba(255,255,255,0.5);border-radius:2px;margin-bottom:4px;"></div><div style="height:5px;background:rgba(255,255,255,0.3);border-radius:2px;"></div></div>
+              <div style="background:var(--gray-pale);border-radius:3px;padding:6px;"><div style="height:5px;background:rgba(255,255,255,0.6);border-radius:2px;margin-bottom:4px;"></div><div style="height:5px;background:rgba(255,255,255,0.4);border-radius:2px;"></div></div>
+              <div style="background:var(--gray-pale);border-radius:3px;padding:6px;"><div style="height:5px;background:rgba(255,255,255,0.6);border-radius:2px;margin-bottom:4px;"></div><div style="height:5px;background:rgba(255,255,255,0.4);border-radius:2px;"></div></div>
+            </div>
+          </div>
+          <span class="work-type-tag">営業資料｜商談力強化</span>
+          <span class="work-industry">コンサル</span>
+        </div>
+        <div class="work-body">
+          <h3>サービス紹介スライド（15枚）</h3>
+          <p>抽象的なサービスを成果事例・数値で具体化。商談での説明がしやすくなったと好評。</p>
+          <div class="work-meta"><span>15枚</span><span>納期4日</span></div>
+          <div class="work-link-hint">詳細を見る</div>
+        </div>
+      </a>
+
+      <a href="works/fc-deck.html" class="work-card">
+        <div class="work-thumb">
+          <div class="work-thumb-lines">
+            <div class="line-h title"></div><div class="line-h mid"></div>
+            <div style="margin-top:8px;display:flex;gap:5px;flex:1;">
+              <div style="flex:1;display:flex;flex-direction:column;gap:4px;"><div style="flex:1;background:var(--gray-pale);border-radius:3px;"></div><div style="height:6px;background:#c6c6c6;border-radius:2px;"></div></div>
+              <div style="flex:1;display:flex;flex-direction:column;gap:4px;"><div style="flex:1;background:#c6c6c6;border-radius:3px;"></div><div style="height:6px;background:#c6c6c6;border-radius:2px;"></div></div>
+            </div>
+          </div>
+          <span class="work-type-tag">提案書｜意思決定を促進</span>
+          <span class="work-industry">飲食チェーン</span>
+        </div>
+        <div class="work-body">
+          <h3>FC加盟店向け説明資料（22枚）</h3>
+          <p>数値・事例・サポート体制を整理し、加盟検討者の意思決定を後押しする構成。</p>
+          <div class="work-meta"><span>22枚</span><span>納期7日</span></div>
+          <div class="work-link-hint">詳細を見る</div>
+        </div>
+      </a>
+
+      <a href="works/study-session.html" class="work-card">
+        <div class="work-thumb">
+          <div class="work-thumb-lines">
+            <div class="line-h title"></div>
+            <div style="margin-top:8px;display:flex;align-items:center;justify-content:center;flex:1;">
+              <div style="width:72px;height:72px;border-radius:50%;background:var(--gray-pale);border:6px solid #c6c6c6;display:flex;align-items:center;justify-content:center;">
+                <div style="width:32px;height:32px;border-radius:50%;background:#c6c6c6;"></div>
+              </div>
+            </div>
+            <div class="line-h mid"></div>
+          </div>
+          <span class="work-type-tag">教育資料｜理解度向上</span>
+          <span class="work-industry">IT企業</span>
+        </div>
+        <div class="work-body">
+          <h3>社内勉強会スライド（20枚）</h3>
+          <p>複雑な概念をアーキテクチャ図・比較表で整理。エンジニア向け技術解説の理解度が向上。</p>
+          <div class="work-meta"><span>20枚</span><span>納期5日</span></div>
+          <div class="work-link-hint">詳細を見る</div>
+        </div>
+      </a>
+
+    </div>
+  </div>
+</section>
+
+<!-- VOICE -->
+<section id="voice" class="c-section bg-gray">
+  <div class="container">
+    <div class="section-eyebrow"><span>Testimonials</span></div>
+    <h2 class="section-title">お客様の声</h2>
+    <p class="section-sub">実際にご依頼いただいた方からのフィードバックです。</p>
+    <div class="voice-grid">
+      <div class="voice-card">
+        <p class="voice-headline">単なる制作先ではない思考の整理パートナーです</p>
+        <p class="voice-text">私は社長として日々経営戦略を更新していますが、その背景や意図を社内メンバーへ共有することに課題を感じていました。そんな中、私が手書きでまとめた図解やメモをお送りすると、<strong>3日以内という短期間で的確に整理・可視化</strong>していただいています。AIツールで資料化を試みた際の「ニュアンスが変わる」といった課題も、本件では修正依頼がほとんど必要ないほど意図の理解度が高く、安心して任せられます。また、制作前に意図や背景を丁寧に質問いただけるため、自身の思考整理にもつながっています。単なる制作依頼先ではなく<strong>「思考の整理パートナー」</strong>として、同じ課題を持つ経営者の方にもおすすめできます。</p>
+        <div class="voice-footer">
+          <div class="voice-avatar">👤</div>
+          <div><div class="voice-role">卸・小売業 / 代表取締役</div></div>
+          <span class="voice-tag">社内資料</span>
+        </div>
+      </div>
+      <div class="voice-card">
+        <p class="voice-headline">曖昧な指示でも意図を正確に汲み取っていただき、大変助かりました。</p>
+        <p class="voice-text">こちらが伝えたい抽象的な思いや背景まで、事前にヒアリングでしっかりと汲み取り、驚くほど的確に資料に落とし込んでいただけます。特に、口頭での説明や手書きのメモから、複雑なデータを視覚的にわかりやすい図解やデザインに可視化する才能が素晴らしく、毎回こちらの期待を大きく上回る仕上がりでした。細かなニュアンスまで反映していただき、安心して全ての資料作成をお任せできています。単なるデザイン作業に留まらず、<strong>ビジネスの本質を理解した上でのアウトプット</strong>をいただけるので、プレゼンの成約率も向上しました。今後も継続してお願いしたいと考えています。</p>
+        <div class="voice-footer">
+          <div class="voice-avatar">👤</div>
+          <div><div class="voice-role">卸売業 / 代表取締役</div></div>
+          <span class="voice-tag">M&A資料</span>
+        </div>
+      </div>
+      <div class="voice-card">
+        <p class="voice-headline">金融に関わる専門的な内容を深く理解し、想定より早く仕上げてくれました。</p>
+        <p class="voice-text">金融知識が必要な、非常に専門性の高いパワーポイント作成を依頼しました。業界用語や複雑な仕組みの理解が驚くほど早く、こちらの意図をすぐに汲み取っていただけたため、非常にスムーズに進行できました。各スライドのデザインや構成の出来栄えも素晴らしいものでした。また、<strong>圧倒的なスピード感</strong>もあり、急ぎの案件でも安心して高いクオリティでお任せすることができます。その深い理解に基づいた提案力は大変助かりました。タイトなスケジュールの中でも、一切の妥協がないプロの仕事ぶりに感謝しております。信頼できるパートナーとして、これからも頼りにしています。</p>
+        <div class="voice-footer">
+          <div class="voice-avatar">👤</div>
+          <div><div class="voice-role">金融サービス業 / 代表取締役</div></div>
+          <span class="voice-tag">金融提案資料</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FLOW -->
+<section id="flow" class="c-section">
+  <div class="container">
+    <div class="section-eyebrow"><span>Process</span></div>
+    <h2 class="section-title">制作の流れ</h2>
+    <p class="section-sub">依頼からお届けまで、4ステップでシンプルに進めます。</p>
+    <div class="flow-steps">
+      <div class="flow-step">
+        <div class="step-dot"></div>
+        <div class="step-num">Step 01</div>
+        <div class="step-title">ヒアリング</div>
+        <p class="step-desc">目的・読み手・現状の課題をお聞きします。相談費用は無料。メールかSNS DMでどうぞ。</p>
+      </div>
+      <div class="flow-step">
+        <div class="step-dot"></div>
+        <div class="step-num">Step 02</div>
+        <div class="step-title">構成・企画提案</div>
+        <p class="step-desc">ヒアリング内容をもとに、構成案と見積もりをご提示。方向性が合えばご発注へ。</p>
+      </div>
+      <div class="flow-step">
+        <div class="step-dot"></div>
+        <div class="step-num">Step 03</div>
+        <div class="step-title">制作・修正</div>
+        <p class="step-desc">初稿を提出後、フィードバックをもとに修正。納得いくまで丁寧に対応します。</p>
+      </div>
+      <div class="flow-step">
+        <div class="step-dot"></div>
+        <div class="step-num">Step 04</div>
+        <div class="step-title">納品・完了</div>
+        <p class="step-desc">ご希望の形式でお届け。納品後も気になる点があればお気軽にご相談ください。</p>
+      </div>
+    </div>
+    <div class="flow-note">⚑ 最短3日での納品実績あり。急ぎの場合はまずご相談ください。</div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section id="pricing" class="c-section bg-gray">
+  <div class="container">
+    <div class="section-eyebrow"><span>Pricing</span></div>
+    <h2 class="section-title">料金プラン</h2>
+    <p class="section-sub">枚数・内容により変動する場合があります。まずはご相談ください。</p>
+    <div class="pricing-grid">
+
+      <div class="price-card">
+        <div class="price-badge-area"></div>
+        <div class="price-name">LIGHT</div>
+        <div class="price-amount">¥3,000<span style="font-size:20px;font-weight:500;letter-spacing:0">/枚〜</span></div>
+        <div class="p-divider"></div>
+        <ul class="price-list">
+          <li>構成・テキストがある方向け</li>
+          <li>デザイン・レイアウト調整</li>
+          <li>修正 2回</li>
+          <li>各種形式で納品</li>
+        </ul>
+      </div>
+
+      <div class="price-card featured">
+        <div class="price-badge-area"><span class="price-badge">おすすめ</span></div>
+        <div class="price-name">STANDARD</div>
+        <div class="price-amount">¥5,000<span style="font-size:20px;font-weight:500;letter-spacing:0">/枚〜</span></div>
+        <div class="p-divider"></div>
+        <ul class="price-list">
+          <li>既存資料の構成見直し</li>
+          <li>新規制作にも対応</li>
+          <li>構成提案込み</li>
+          <li>修正 3回 / 形式応相談</li>
+        </ul>
+      </div>
+
+      <div class="price-card">
+        <div class="price-badge-area"></div>
+        <div class="price-name">PREMIUM</div>
+        <div class="price-amount">¥8,000<span style="font-size:20px;font-weight:500;letter-spacing:0">/枚〜</span></div>
+        <div class="p-divider"></div>
+        <ul class="price-list">
+          <li>ヒアリング込み・枚数無制限</li>
+          <li>修正無制限</li>
+          <li>継続サポート対応</li>
+          <li>形式・スケジュール応相談</li>
+        </ul>
+      </div>
+
+    </div>
+    <p style="text-align:right; font-size:12px; color:var(--black); margin-top:12px;">金額は税抜きです</p>
+  </div>
+</section>
+
+<!-- PROFILE -->
+<section id="profile" class="c-section">
+  <div class="container">
+    <div class="section-eyebrow"><span>Profile</span></div>
+    <h2 class="section-title">制作者について</h2>
+    <p class="section-sub">依頼する前に、どんな人か知っておいてほしいこと。</p>
+    <div class="profile-inner">
+      <div>
+        <div class="profile-photo">
+          <img src="写真.png" alt="岡田 明洋">
+        </div>
+      </div>
+      <div class="profile-content">
+        <div class="profile-name-en">Okada Akihiro</div>
+        <div class="profile-name">岡田 明洋</div>
+        <div class="profile-strength">
+          金融×製造の実務視点で、ビジネス課題を解決する資料を作ります
+        </div>
+        <p>金融機関で法人・個人営業を経験。経営者向けの法人営業を通じて、「伝わる提案」の重要性を現場で体感。管理会計や融資審査の実務を通じ、企業のビジネスモデルと数字の両面から課題を捉える視点を養う。</p>
+        <p>国内最大級の資料作成コミュニティにて、参加6ヶ月で最高ランク認定。現在は製造業に勤務する傍ら、コミュニティ内講師としてノウハウを伝えつつ、現役資料作成デザイナーとしても活動。</p>
+        <p>納品実績50件以上。BtoB企業・個人事業主・スタートアップまで、業種を問わず資料を通じた課題解決をサポート。</p>
+        <div class="profile-block-label">資格</div>
+        <div class="profile-tags" style="margin-bottom:28px;">
+          <span class="ptag">2級ファイナンシャル・プランニング技能士</span>
+          <span class="ptag">LCAエキスパート</span>
+        </div>
+        <div class="profile-block-label">使用ツール</div>
+        <div class="profile-tags">
+          <span class="ptag">PowerPoint</span>
+          <span class="ptag">Google Slides</span>
+          <span class="ptag">Canva（応相談）</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="c-section bg-gray">
+  <div class="container">
+    <div class="section-eyebrow"><span>Contact</span></div>
+    <h2 class="section-title">まずはご相談を</h2>
+    <p class="section-sub">不安なこと、気になることをそのままお聞かせください。</p>
+    <div class="contact-inner">
+      <div class="contact-faq">
+        <div class="faq-item">
+          <div class="faq-q">どんな状態で相談していいですか？</div>
+          <p class="faq-a">「何が必要かわからない」「予算が決まっていない」でも大丈夫です。<br>ヒアリングしながら整理します。</p>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q">急ぎの依頼にも対応できますか？</div>
+          <p class="faq-a">枚数・内容によりますが、最短3日での対応実績があります。まずご連絡ください。</p>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q">ロゴや写真素材は必要ですか？</div>
+          <p class="faq-a">あれば使いますが、なくても対応可能です。<br>フリー素材を活用しご提案いたします。</p>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q">納品形式はどうなりますか？</div>
+          <p class="faq-a">PowerPoint / Googleスライド / PDF など、ご利用環境に合わせた形式で対応可能です。編集可能なデータもご提供します。</p>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q">納品後の修正対応はありますか？</div>
+          <p class="faq-a">各プランの修正回数内で対応します。追加修正は都度お見積もりします。</p>
+        </div>
+      </div>
+      <div class="contact-cta-box">
+        <h3>まずはお気軽に相談ください</h3>
+        <p>相談無料。1営業日以内に返信いたします。</p>
+        <a href="mailto:slide.studio394@gmail.com?subject=%E8%B3%87%E6%96%99%E5%88%B6%E4%BD%9C%E3%81%AE%E3%81%94%E4%BE%9D%E9%A0%BC%E3%83%BB%E3%81%94%E7%9B%B8%E8%AB%87&amp;body=%E3%81%94%E4%BE%9D%E9%A0%BC%E3%81%AE%E7%A8%AE%E9%A1%9E%EF%BC%9A%E6%96%B0%E8%A6%8F%20%2F%20%E6%97%A2%E5%AD%98%E8%B3%87%E6%96%99%E3%81%AE%E3%83%96%E3%83%A9%E3%83%83%E3%82%B7%E3%83%A5%E3%82%A2%E3%83%83%E3%83%97%20%2F%20%E3%81%9D%E3%81%AE%E4%BB%96%0A%0A%E3%82%B9%E3%83%A9%E3%82%A4%E3%83%89%E3%81%AE%E6%9E%9A%E6%95%B0%EF%BC%88%E7%9B%AE%E5%AE%89%EF%BC%89%EF%BC%9A%EF%BD%9E10%E6%9E%9A%20%2F%2010%EF%BD%9E30%E6%9E%9A%20%2F%2030%E6%9E%9A%EF%BD%9E%0A%0A%E5%B8%8C%E6%9C%9B%E7%B4%8D%E6%9C%9F%EF%BC%88%E3%81%82%E3%82%8C%E3%81%B0%EF%BC%89%EF%BC%9A%0A%0A%E3%81%94%E4%BA%88%E7%AE%97%E6%84%9F%EF%BC%9A%0A%0A%E3%81%94%E4%BD%BF%E7%94%A8%E3%81%AE%E7%9B%AE%E7%9A%84%EF%BC%9A%0A%0A%E2%80%94%E2%80%94%E2%80%94%0A%E8%A8%98%E8%BC%89%E3%81%8C%E9%9B%A3%E3%81%97%E3%81%84%E9%A0%85%E7%9B%AE%E3%81%AF%E7%A9%BA%E6%AC%84%E3%81%A7%E5%A4%A7%E4%B8%88%E5%A4%AB%E3%81%A7%E3%81%99%E3%80%82%E3%81%8A%E6%B0%97%E8%BB%BD%E3%81%AB%E3%81%A9%E3%81%86%E3%81%9E%EF%BC%81" class="btn-white">✉ メールで相談する</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-inner">
+      <div class="footer-logo">ユイノハ</div>
+      <div class="footer-copy">© 2025 ユイノハ. All rights reserved.</div>
+    </div>
+  </div>
+</footer>
+
+<script>
+function toggleMenu() {
+  document.getElementById('mobileNav').classList.toggle('open');
+}
+</script>
+</body>
+</html>
